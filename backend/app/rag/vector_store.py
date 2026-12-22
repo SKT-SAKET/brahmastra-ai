@@ -1,3 +1,4 @@
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.core.logging import logger
 
-CHROMA_DIR = str(Path(__file__).resolve().parents[2] / "chroma_db")
+CHROMA_DIR = os.getenv("CHROMA_PERSIST_DIR", "/tmp/chroma_db" if os.getenv("VERCEL") else str(Path(__file__).resolve().parents[2] / "chroma_db"))
 
 
 class LocalEmbeddings(Embeddings):

@@ -16,3 +16,4 @@ tavily-python
 pypdf
 requests
 httpx
+langchain-chroma
