@@ -285,7 +285,7 @@ def build_markdown_export(session_id: str, messages: list[dict]) -> str:
 
 # Session State
 if "backend_url" not in st.session_state:
-    st.session_state.backend_url = (os.getenv("API_BASE_URL") or os.getenv("BACKEND_URL") or "http://127.0.0.1:8000").rstrip("/")
+    st.session_state.backend_url = (os.getenv("API_BASE_URL") or "https://brahmastra-ai-7.onrender.com").rstrip("/")
 if "sessions" not in st.session_state:
     st.session_state.sessions = {"default_session": []}
 if "active_session" not in st.session_state:
