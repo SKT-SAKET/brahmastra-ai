@@ -1,3 +1,4 @@
+import os
 import html
 import time
 import uuid
@@ -161,7 +162,7 @@ def fetch_documents(base_url: str) -> list[dict]:
 
 
 def delete_document_api(base_url: str, filename: str) -> dict:
-    resp = requests.delete(f"{base_url}/api/v1/rag/documents/{quote(filename, safe='')}", timeout=15)
+    resp = requests.delete(f"{base_url}/api/v1/rag/documents/{quote(filename, safe='')}", timeout=60)
     if not resp.ok:
         raise RuntimeError(f"HTTP {resp.status_code}: {resp.text}")
     return resp.json()
@@ -189,7 +190,7 @@ def run_agent(base_url: str, query: str, session_id: str) -> tuple[dict, float]:
     resp = requests.post(
         f"{base_url}/api/v1/agent/run",
         json={"query": query, "session_id": session_id},
-        timeout=90,
+        timeout=120,
     )
     elapsed = time.perf_counter() - start
     if not resp.ok:
@@ -284,7 +285,7 @@ def build_markdown_export(session_id: str, messages: list[dict]) -> str:
 
 # Session State
 if "backend_url" not in st.session_state:
-    st.session_state.backend_url = "http://127.0.0.1:8000"
+    st.session_state.backend_url = (os.getenv("API_BASE_URL") or os.getenv("BACKEND_URL") or "http://127.0.0.1:8000").rstrip("/")
 if "sessions" not in st.session_state:
     st.session_state.sessions = {"default_session": []}
 if "active_session" not in st.session_state:
